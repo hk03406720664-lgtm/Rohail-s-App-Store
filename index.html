@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Rohail's App Store</title>
+<style>
+:root{--green:#16845b;--ink:#18221e;--muted:#68756f;--line:#e7ece9;--bg:#f7faf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Naskh Arabic",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.top{height:76px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;white-space:nowrap}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1ba878,#096b4b);display:grid;place-items:center;color:white;font-size:23px}
+.search{flex:1;max-width:560px;position:relative;margin:auto}
+.search input{width:100%;border:1px solid var(--line);background:#f4f7f5;border-radius:30px;padding:14px 46px 14px 18px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--green);background:#fff}
+.search span{position:absolute;right:17px;top:12px;font-size:20px;color:var(--muted)}
+.admin{border:0;background:#e8f5ef;color:#08764e;border-radius:24px;padding:12px 18px;font-weight:700;cursor:pointer;white-space:nowrap}
+main{padding:28px 0 60px}
+.hero{background:linear-gradient(110deg,#0e704d,#1ba878);border-radius:24px;padding:34px 38px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(25px,4vw,38px);margin:0 0 12px}.hero p{margin:0;color:#e2fff1;font-size:16px;line-height:1.8}
+.hero-mark{font-size:92px;opacity:.22;line-height:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:32px 0 16px}
+.section-head h2{font-size:22px;margin:0}.count{color:var(--muted);font-size:14px}
+.categories{display:flex;gap:10px;overflow:auto;padding:2px 0 8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:24px;padding:10px 17px;white-space:nowrap;cursor:pointer;color:#3e4b45}
+.chip.active{background:#e5f5ed;border-color:#b8e4ce;color:#08764e;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0;transition:.18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #173c2b10}
+.app-top{display:flex;gap:13px;align-items:center}
+.app-icon{width:62px;height:62px;border-radius:17px;background:#e8f5ef;display:grid;place-items:center;font-size:28px;overflow:hidden;flex-shrink:0}
+.app-icon img{width:100%;height:100%;object-fit:cover}
+.app-name{font-weight:800;font-size:16px;overflow-wrap:anywhere}.app-cat{font-size:12px;color:var(--muted);margin-top:6px}
+.desc{color:#65716b;font-size:13px;line-height:1.7;min-height:44px;margin:14px 0}
+.meta{font-size:12px;color:#75817b;margin-bottom:13px}
+.download{display:block;text-align:center;text-decoration:none;background:#e8f5ef;color:#08764e;border-radius:24px;padding:11px;font-weight:800;font-size:14px}
+.empty{background:white;border:1px dashed #cbd8d0;border-radius:18px;text-align:center;padding:38px;color:var(--muted);grid-column:1/-1}
+footer{text-align:center;color:#849089;font-size:13px;padding:25px}
+.modal-bg{position:fixed;inset:0;background:#10231bb3;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal-bg.show{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:24px}
+.modal h2{margin:0 0 8px}.hint{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:18px}
+.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;outline:none;direction:auto}
+.field textarea{min-height:75px;resize:vertical}
+.actions{display:flex;gap:10px;margin-top:18px}.primary,.secondary{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer}.primary{background:var(--green);color:#fff;flex:1}.secondary{background:#eef2ef;color:#34433b}
+.notice{font-size:12px;color:#8a5a16;background:#fff7e8;padding:10px;border-radius:10px;line-height:1.6}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:28px}.hero-mark{font-size:70px}}
+@media(max-width:560px){.wrap{padding:0 14px}.top{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0;gap:10px}.brand{font-size:17px}.logo{width:38px;height:38px}.search{order:3;flex-basis:100%;max-width:none}.admin{margin-right:auto;padding:10px 13px}.hero{border-radius:18px;padding:23px}.hero-mark{display:none}.hero p{font-size:14px}.grid{gap:10px}.card{padding:13px}.app-icon{width:52px;height:52px;border-radius:14px}.app-name{font-size:14px}.desc{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="brand"><div class="logo">R</div><span>Rohail's App Store</span></div>
+ <div class="search"><span>⌕</span><input id="search" placeholder="ایپ تلاش کریں..." aria-label="ایپ تلاش کریں"></div>
+ <button class="admin" id="openAdmin">＋ ایڈمن</button>
+</div></header>
+<main class="wrap">
+ <section class="hero"><div><h1>آپ کی پسندیدہ ایپس، ایک جگہ</h1><p>مفید ایپس دریافت کریں، تفصیلات دیکھیں اور آسانی سے ڈاؤن لوڈ کریں۔</p></div><div class="hero-mark">▦</div></section>
+ <div class="section-head"><h2>کیٹیگریز</h2></div>
+ <div class="categories" id="categories"></div>
+ <div class="section-head"><h2>تمام ایپس</h2><span class="count" id="count"></span></div>
+ <section class="grid" id="apps"></section>
+</main>
+<footer>© <span id="year"></span> Rohail's App Store — تمام حقوق محفوظ ہیں۔</footer>
+<div class="modal-bg" id="modalBg"><div class="modal">
+ <h2>ایڈمن پینل — نئی ایپ شامل کریں</h2>
+ <p class="hint">ایپ کی معلومات درج کریں۔ یہ ابتدائی ورژن اسی براؤزر میں ایپس محفوظ کرتا ہے۔</p>
+ <div class="field"><label>ایپ کا نام</label><input id="appName" placeholder="مثلاً My Video Editor"></div>
+ <div class="field"><label>کیٹیگری</label><select id="appCategory"><option>ایڈیٹنگ</option><option>تعلیم</option><option>گیمز</option><option>ٹولز</option><option>تفریح</option><option>دیگر</option></select></div>
+ <div class="field"><label>ایپ آئیکن کا لنک (اختیاری)</label><input id="appIcon" placeholder="https://example.com/icon.png" dir="ltr"></div>
+ <div class="field"><label>مختصر تفصیل</label><textarea id="appDesc" placeholder="ایپ کے بارے میں مختصر معلومات"></textarea></div>
+ <div class="field"><label>ورژن</label><input id="appVersion" placeholder="1.0"></div>
+ <div class="field"><label>ڈاؤن لوڈ لنک</label><input id="appLink" placeholder="https://..." dir="ltr"></div>
+ <div class="notice">اہم: صرف اپنی یا اجازت یافتہ ایپس اپ لوڈ/شیئر کریں۔ یہ ڈیمو ایڈمن پینل پاس ورڈ یا سرور سیکیورٹی فراہم نہیں کرتا؛ عوامی ویب سائٹ کے لیے محفوظ بیک اینڈ درکار ہوگا۔</div>
+ <div class="actions"><button class="primary" id="saveApp">ایپ محفوظ کریں</button><button class="secondary" id="closeAdmin">بند کریں</button></div>
+</div></div>
+<script>
+const starterApps = [
+ {id:1,name:"CapCut",cat:"ایڈیٹنگ",icon:"✂️",desc:"ویڈیوز بنانے اور ایڈٹ کرنے کے لیے مشہور ایڈیٹر۔",version:"—",link:"https://www.capcut.com/"},
+ {id:2,name:"Google Chrome",cat:"ٹولز",icon:"🌐",desc:"تیز اور آسان ویب براؤزر۔",version:"—",link:"https://www.google.com/chrome/"},
+ {id:3,name:"Khan Academy",cat:"تعلیم",icon:"📘",desc:"مختلف مضامین سیکھنے کے لیے تعلیمی پلیٹ فارم۔",version:"—",link:"https://www.khanacademy.org/"},
+ {id:4,name:"Spotify",cat:"تفریح",icon:"🎵",desc:"موسیقی اور پوڈکاسٹ سننے کا پلیٹ فارم۔",version:"—",link:"https://www.spotify.com/"}
+];
+let apps = JSON.parse(localStorage.getItem("rohailApps") || "null") || starterApps;
+let active = "تمام";
+const categories = ["تمام","ایڈیٹنگ","تعلیم","گیمز","ٹولز","تفریح","دیگر"];
+const el = id => document.getElementById(id);
+function renderCats(){el("categories").innerHTML=categories.map(c=>`<button class="chip ${active===c?'active':''}" data-cat="${c}">${c}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderCats();renderApps()})}
+function renderApps(){
+ const q=el("search").value.trim().toLowerCase();
+ const shown=apps.filter(a=>(active==="تمام"||a.cat===active)&&(`${a.name} ${a.cat} ${a.desc}`.toLowerCase().includes(q)));
+ el("count").textContent=`${shown.length} ایپس`;
+ el("apps").innerHTML=shown.length?shown.map(a=>`<article class="card"><div class="app-top"><div class="app-icon">${a.icon&&a.icon.startsWith("http")?`<img src="${a.icon}" alt="">`:a.icon||"📱"}</div><div><div class="app-name">${escapeHtml(a.name)}</div><div class="app-cat">${escapeHtml(a.cat)}</div></div></div><p class="desc">${escapeHtml(a.desc)}</p><div class="meta">ورژن: ${escapeHtml(a.version||"—")}</div><a class="download" href="${safeUrl(a.link)}" target="_blank" rel="noopener">ڈاؤن لوڈ / ویب سائٹ کھولیں</a></article>`).join(""):`<div class="empty">کوئی ایپ نہیں ملی۔ سرچ تبدیل کریں یا ایڈمن پینل سے نئی ایپ شامل کریں۔</div>`;
+}
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(u){try{const x=new URL(u);return ["http:","https:"].includes(x.protocol)?x.href:"#"}catch{return "#"}}
+el("search").addEventListener("input",renderApps);
+el("year").textContent=new Date().getFullYear();
+el("openAdmin").onclick=()=>el("modalBg").classList.add("show");
+el("closeAdmin").onclick=()=>el("modalBg").classList.remove("show");
+el("saveApp").onclick=()=>{
+ const name=el("appName").value.trim(),link=el("appLink").value.trim();
+ if(!name||!link){alert("براہ کرم ایپ کا نام اور ڈاؤن لوڈ لنک درج کریں۔");return}
+ if(safeUrl(link)==="#"){alert("درست https:// یا http:// لنک درج کریں۔");return}
+ apps.unshift({id:Date.now(),name,cat:el("appCategory").value,icon:el("appIcon").value.trim()||"📱",desc:el("appDesc").value.trim(),version:el("appVersion").value.trim()||"—",link});
+ localStorage.setItem("rohailApps",JSON.stringify(apps));
+ ["appName","appIcon","appDesc","appVersion","appLink"].forEach(id=>el(id).value="");
+ el("modalBg").classList.remove("show");active="تمام";renderCats();renderApps();
+};
+renderCats();renderApps();
+</script>
+</body></html>
